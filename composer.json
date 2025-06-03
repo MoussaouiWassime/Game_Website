@@ -1,0 +1,18 @@
+{
+    "name": "lor0041/sae2-01",
+    "description": "SAE 2.01 - Développement d'une application",
+    "type": "project",
+    "license": "WTFPL",
+    "autoload": {
+        "psr-4": {
+            "": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Anthony Lor",
+            "email": "anthony.lor@etudiants.univ-reims.fr"
+        }
+    ],
+    "require": {}
+}
