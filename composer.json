@@ -18,6 +18,8 @@
       "ext-pdo": "*"
     },
     "scripts": {
+        "test:cs": "php vendor/bin/php-cs-fixer fix --dry-run",
+        "fix:cs": "php vendor/bin/php-cs-fixer fix",
         "start:linux": [
             "Composer\\Config::disableProcessTimeout",
             "bin/run-server.sh"
@@ -25,5 +27,8 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.75"
+    },
+    "config": {
+        "process-timeout": 0
     }
 }
