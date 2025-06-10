@@ -18,8 +18,8 @@ class Game
     private int $linux;
     private int $mac;
     private ?int $metacritic;
-    private int $developerId;
-    private int $posterId;
+    private ?int $developerId;
+    private ?int $posterId;
 
     /**
      * Getter de l'attribut id
