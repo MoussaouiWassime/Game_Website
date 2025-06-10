@@ -8,7 +8,7 @@ use Database\MyPdo;
 use Entity\Game;
 use PDO;
 
-class gameCollection
+class GameCollection
 {
     /**
      * Retourne un array contenant tout les jeux de la BDD
