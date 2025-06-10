@@ -17,7 +17,7 @@ class Game
     private int $windows;
     private int $linux;
     private int $mac;
-    private int $metacritic;
+    private ?int $metacritic;
     private int $developerId;
     private int $posterId;
 
@@ -185,9 +185,9 @@ class Game
     /**
      * Getter de l'attribut Metacritic
      *
-     * @return int
+     * @return ?int
      */
-    public function getMetacritic(): int
+    public function getMetacritic(): ?int
     {
         return $this->metacritic;
     }
@@ -195,9 +195,9 @@ class Game
     /**
      * Setter de l'attribut Metacritic
      *
-     * @param int $metacritic
+     * @param ?int $metacritic
      */
-    public function setMetacritic(int $metacritic): void
+    public function setMetacritic(?int $metacritic): void
     {
         $this->metacritic = $metacritic;
     }
