@@ -1,0 +1,243 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Entity;
+
+class Game
+{
+    private int $id;
+    private string $name;
+    private int $releaseYear;
+    private string $shortDescription;
+    private int $price;
+    private int $windows;
+    private int $linux;
+    private int $mac;
+    private int $metacritic;
+    private int $developerId;
+    private int $posterId;
+
+    /**
+     * Getter de l'attribut id
+     *
+     * @return int
+     */
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    /**
+     * Setter de l'attribut id
+     *
+     * @param int $id
+     */
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    /**
+     * Getter de l'attribut name
+     *
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * Setter de l'attribut name
+     *
+     * @param string $name
+     */
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    /**
+     * Getter de l'attribut ReleaseYear
+     *
+     * @return int
+     */
+    public function getReleaseYear(): int
+    {
+        return $this->releaseYear;
+    }
+
+    /**
+     * Setter de l'attribut ReleaseYear
+     *
+     * @param int $releaseYear
+     */
+    public function setReleaseYear(int $releaseYear): void
+    {
+        $this->releaseYear = $releaseYear;
+    }
+
+    /**
+     * Getter de l'attribut shortDescription
+     *
+     * @return string
+     */
+    public function getShortDescription(): string
+    {
+        return $this->shortDescription;
+    }
+
+    /**
+     * Setter de l'attribut shortDescription
+     *
+     *
+     * @param string $shortDescription
+     */
+    public function setShortDescription(string $shortDescription): void
+    {
+        $this->shortDescription = $shortDescription;
+    }
+
+    /**
+     * Getter de l'attribut price
+     *
+     * @return int
+     */
+    public function getPrice(): int
+    {
+        return $this->price;
+    }
+
+    /**
+     * Setter de l'attribut price
+     *
+     * @param int $price
+     */
+    public function setPrice(int $price): void
+    {
+        $this->price = $price;
+    }
+
+    /**
+     * Getter de l'attribut windows
+     *
+     * @return int
+     */
+    public function getWindows(): int
+    {
+        return $this->windows;
+    }
+
+    /**
+     * Setter de l'attribut windows
+     *
+     * @param int $windows
+     */
+    public function setWindows(int $windows): void
+    {
+        $this->windows = $windows;
+    }
+
+    /**
+     * Getter de l'attribut linux
+     *
+     * @return int
+     */
+    public function getLinux(): int
+    {
+        return $this->linux;
+    }
+
+    /**
+     * Setter de l'attribut linux
+     *
+     * @param int $linux
+     */
+    public function setLinux(int $linux): void
+    {
+        $this->linux = $linux;
+    }
+
+    /**
+     * Getter de l'attribut Mac
+     *
+     * @return int
+     */
+    public function getMac(): int
+    {
+        return $this->mac;
+    }
+
+    /**
+     * Setter de l'attribut Mac
+     *
+     * @param int $mac
+     */
+    public function setMac(int $mac): void
+    {
+        $this->mac = $mac;
+    }
+
+    /**
+     * Getter de l'attribut Metacritic
+     *
+     * @return int
+     */
+    public function getMetacritic(): int
+    {
+        return $this->metacritic;
+    }
+
+    /**
+     * Setter de l'attribut Metacritic
+     *
+     * @param int $metacritic
+     */
+    public function setMetacritic(int $metacritic): void
+    {
+        $this->metacritic = $metacritic;
+    }
+
+    /**
+     * Getter de l'attribut developperId
+     *
+     * @return int
+     */
+    public function getDeveloperId(): int
+    {
+        return $this->developerId;
+    }
+
+    /**
+     * Setter de l'attribut developperId
+     *
+     * @param int $developerId
+     */
+    public function setDeveloperId(int $developerId): void
+    {
+        $this->developerId = $developerId;
+    }
+
+    /**
+     * Getter de posterId
+     *
+     * @return int
+     */
+    public function getPosterId(): int
+    {
+        return $this->posterId;
+    }
+
+    /**
+     * Setter de posterId
+     *
+     * @param int $posterId
+     */
+    public function setPosterId(int $posterId): void
+    {
+        $this->posterId = $posterId;
+    }
+
+
+}
