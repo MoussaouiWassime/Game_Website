@@ -2,7 +2,11 @@
 
 namespace Entity;
 
-class Genre {
+use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+
+class Genre
+{
     private int $id;
     private string $description;
 
@@ -49,5 +53,37 @@ class Genre {
         $this->description = $description;
         return $this;
     }
+
+    /**
+     * Permet d'avoir le Genre.
+     *
+     * @param int $id
+     * @return Category
+     */
+    public static function findById(int $id): Category
+    {
+
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, description
+            FROM genre
+            WHERE id = :id 
+            ORDER BY 1;
+        SQL
+        );
+
+        $stmt->execute(['id' => $id]);
+
+        $genre = $stmt->fetchObject(Genre::class);
+        if ($genre === false) {
+            throw new EntityNotFoundException("L'id n'existe pas");
+        } else {
+            return $genre;
+        }
+
+
+    }
+
+
 
 }
