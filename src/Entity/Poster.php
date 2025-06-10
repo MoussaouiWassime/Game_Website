@@ -2,6 +2,9 @@
 
 namespace Entity;
 
+use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+
 class Poster {
     private int $id;
     private string $jpeg;
@@ -49,5 +52,28 @@ class Poster {
         $this->jpeg = $jpeg;
         return $this;
     }
+
+    public static function findById(int $id): Poster
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, jpeg
+            FROM poster
+            WHERE id = :id ;
+        SQL
+        );
+
+
+        $stmt->execute(['id' => $id]);
+
+        $poster = $stmt->fetchObject(Poster::class);
+        if ($poster === false) {
+            throw new EntityNotFoundException("L'id n'existe pas");
+        } else {
+            return $poster;
+        }
+
+    }
+
 
 }
