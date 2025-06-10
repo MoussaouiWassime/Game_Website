@@ -42,8 +42,8 @@ class CategoryCollection {
                 SELECT id, description
                 FROM category c, game_category gc
                 WHERE c.id = gc.categoryId
-                AND c.gameId = :gameId
-                ORDER BY name, releaseYear
+                AND gc.gameId = :gameId
+                ORDER BY description
             SQL
         );
         $stmt->bindValue(':gameId', $gameId, PDO::PARAM_INT);

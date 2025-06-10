@@ -40,8 +40,8 @@ class GenreCollection {
                 SELECT id, description
                 FROM genre g, game_genre gg
                 WHERE g.id = gg.genreId
-                AND c.gameId = :gameId
-                ORDER BY name, releaseYear
+                AND gg.gameId = :gameId
+                ORDER BY description
             SQL
         );
         $stmt->bindValue(':gameId', $gameId, PDO::PARAM_INT);
