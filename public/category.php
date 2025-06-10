@@ -14,13 +14,14 @@ if (!isset($_GET["id"]) || !ctype_digit($_GET["id"])) {
 try {
     $ctgId = (int)$_GET["id"];
     $webPage = new AppWebPage();
-    $tab_game = GameCollection::findByCategoryId($ctgId);
 
     $category = \Entity\Category::findById($ctgId);
     $res = $webPage->escapeString($category->getDescription());
     $webPage->setTitle('Jeux vidéo '.$res);
 
     $games = GameCollection::findByCategoryId($ctgId);
+
+    $webPage->appendContent("<div class='accueil'><a href='/'>Accueil</a></div></div>");
 
     $webPage->appendContent('<div class="list">');
 

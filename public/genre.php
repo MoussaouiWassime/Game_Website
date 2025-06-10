@@ -21,6 +21,8 @@ try {
 
     $games = GameCollection::findByGenreId($genreId);
 
+    $webPage->appendContent("<div class='accueil'><a href='/'>Accueil</a></div></div>");
+
     $webPage->appendContent('<div class="list">');
 
     foreach ($games as $g) {

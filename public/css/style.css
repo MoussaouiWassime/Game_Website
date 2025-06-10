@@ -16,7 +16,7 @@ h1{
     padding: 5px;
 }
 
-h2{
+h2, .menu{
     border : dashed 1px black;
     text-align: center;
     margin : 5px;
@@ -27,6 +27,7 @@ h2{
 .content{
     overflow: scroll;
     flex:2;
+
 
 }
 .game{
@@ -50,7 +51,7 @@ h2{
 @media screen and (min-width:800px){
     .content{
         display:flex;
-        flex-direction: row;
+        flex-direction: column;
     }
 
     .genres, .categories{

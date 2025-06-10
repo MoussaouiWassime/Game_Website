@@ -36,7 +36,6 @@ class AppWebPage extends WebPage
                         <div class="menu">
                         $this->body
                     </div>
-                    </div>
                 <div class="footer">Dernière modification : {$this->getLastModification()}</div>
             </body>
         </html>
