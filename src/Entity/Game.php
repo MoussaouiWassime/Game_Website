@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Entity;
 
 use Database\MyPdo;
+use Entity\Collection\CategoryCollection;
+use Entity\Collection\GenreCollection;
 use Entity\Exception\EntityNotFoundException;
 
 class Game
@@ -270,4 +272,25 @@ class Game
 
     }
 
+    /**
+     * Retourne un array contenant tout les genres du jeu
+     *
+     * @param int $gameId id de la Catégorie
+     * @return Genre[]
+     */
+    public function getGenres(): array
+    {
+        return GenreCollection::findByGameId($this->id);
+    }
+
+    /**
+     * Retourne un array contenant tout les genres du jeu
+     *
+     * @param int $gameId id de la Catégorie
+     * @return Category[]
+     */
+    public function getCategories(): array
+    {
+        return CategoryCollection::findByGameId($this->id);
+    }
 }
