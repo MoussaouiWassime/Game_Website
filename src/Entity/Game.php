@@ -239,5 +239,26 @@ class Game
         $this->posterId = $posterId;
     }
 
+    public static function findById(int $id): Game
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId
+            FROM game
+            WHERE id = :id ;
+        SQL
+        );
+
+
+        $stmt->execute(['id' => $id]);
+
+        $game = $stmt->fetchObject(Game::class);
+        if ($game === false) {
+            throw new EntityNotFoundException("L'id n'existe pas");
+        } else {
+            return $game;
+        }
+
+    }
 
 }
