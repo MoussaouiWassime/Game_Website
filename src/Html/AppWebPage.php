@@ -19,7 +19,7 @@ class AppWebPage extends WebPage
         $html .= '<body><header><h1>'.$this->title.'<h1></header>';
         $html .= '<main><div class=".list">'.$this->body.'</div></main>';
         $html .= '<p></p>'.'<p><footer>Dernière modification  : '.$this->getLastModification().'</footer></p>'.'</body></html>';
-        return $html;
+        return $html;getName
         */
         return <<<HTML
         <!DOCTYPE html>
@@ -35,6 +35,7 @@ class AppWebPage extends WebPage
                     <div class="content">
                         <div class="menu">
                         $this->body
+                    </div>
                     </div>
                 <div class="footer">Dernière modification : {$this->getLastModification()}</div>
             </body>
