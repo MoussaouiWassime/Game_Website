@@ -25,7 +25,7 @@ try {
 
     foreach ($games as $g) {
         $res = $webPage->escapeString($g->getName());
-        $webPage->appendContent("<div class='game'><img src='game.php?posterid={$g->getPosterId()}'><div class='bloc'><div class='titre'>{$res}</div><div class='description'>{$g->getShortDescription()}</div></div></div>");
+        $webPage->appendContent("<div class='game'><img src='game.php?posterid={$g->getPosterId()}'><div class='bloc'><div class='titre'><a href='game.php?id=".$g->getId()."'>$res</a></div><div class='description'>{$g->getShortDescription()}</div></div></div>");
     }
     $webPage->appendContent('</div>');
 
