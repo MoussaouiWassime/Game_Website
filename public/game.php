@@ -24,12 +24,14 @@ try {
 
 $gameGenres = $game->getGenres();
 $gameCategories = $game->getCategories();
-$gameDescription = $webPage->escapeString($game->getDescription());
+$gameDescription = $webPage->escapeString($game->getShortDescription());
+$gameMetacritics = $game->getMetacritic();
+$gamePriceEuro = $game->getPrice()/100;
 
 $title = "Jeu vidéo - $nameGame";
 
 $webPage -> setTitle($title);
-
+$webPage -> appendContent('<div class="content">');
 $webPage -> appendContent('<div class="os-year"<div class="os">');
 if ($game->getWindows() == 1) {
     $webPage -> appendContent('Windows');
@@ -42,13 +44,13 @@ if ($game->getMac() == 1) {
 }
 $webPage -> appendContent('</div>');
 
-$webPage -> appendContent((string)$game->getReleaseYear() . "</div>");
+$webPage -> appendContent("<div class='year'>" . (string)$game->getReleaseYear() . "</div>");
 
 $webPage -> appendContent(<<<HTML
 
     <div class="critics-price">
-        <div class = "critics">$game->getMetacritic()</div>
-        <div class="price">$game->getPrice()/100</div>
+        <div class = "critics">$gameMetacritics</div>
+        <div class="price">$gamePriceEuro</div>
     </div>
     <div class="Description">$gameDescription</div>
 HTML);
@@ -69,6 +71,6 @@ foreach ($gameCategories as $category) {
     $categoryDescription = $webPage->escapeString($category->getDescription());
     $webPage->appendContent("<a href='/genre.php?id=$categoryId'>$categoryDescription</a> ");
 }
-$webPage->appendContent('</div>');
+$webPage->appendContent('</div></div>');
 
 echo $webPage->toHTML();
