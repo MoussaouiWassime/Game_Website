@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use Entity\Collection\GameCollection;
+use Entity\Exception\EntityNotFoundException;
+use Html\AppWebPage;
+
+if (!isset($_GET["id"]) || !ctype_digit($_GET["id"])) {
+    header('Location: /index.php', true, 302);
+    exit();
+}
+
+try {
+    $genreId = (int)$_GET["id"];
+    $webPage = new AppWebPage();
+
+    $genre = \Entity\Genre::findById($genreId);
+    $res = $webPage->escapeString($genre->getDescription());
+    $webPage->setTitle('Jeux vidéo '.$res);
+
+    $games = GameCollection::findByGenreId($genreId);
+
+    $webPage->appendContent('<div class="list">');
+
+    foreach ($games as $g) {
+        $res = $webPage->escapeString($g->getName());
+        $webPage->appendContent("<div class='game'><img src='game.php?posterid={$g->getPosterId()}'><div class='bloc'><div class='titre'>{$res}</div><div class='description'>{$g->getShortDescription()}</div></div></div>");
+    }
+    $webPage->appendContent('</div>');
+
+    echo $webPage->toHtml();
+} catch (EntityNotFoundException $e) {
+    header('Location: /', true, 404);
+    exit();
+
+}

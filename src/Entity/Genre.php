@@ -60,7 +60,7 @@ class Genre
      * @param int $id
      * @return Category
      */
-    public static function findById(int $id): Category
+    public static function findById(int $id): Genre
     {
 
         $stmt = MyPdo::getInstance()->prepare(
