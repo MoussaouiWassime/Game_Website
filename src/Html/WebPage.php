@@ -146,7 +146,7 @@ class WebPage
         $html .= '<head>';
         $html .= '<title>'.$this->title.'</title><meta name="viewport" content="width=device-width,initial-scale=1">';
         $html .= $this->head.'</head>';
-        $html .= '<body>'.$this->body.'<p></p>'.'<p>Dernière modification  : '.$this->getLastModification().'</p>'.'</body></html>';
+        $html .= '<body>'.$this->body.'<p></p>'.'<div class="footer">Dernière modification  : '.$this->getLastModification().'</div>'.'</body></html>';
         return $html;
 
     }

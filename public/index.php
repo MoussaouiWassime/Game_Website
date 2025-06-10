@@ -7,6 +7,8 @@ $webpage = new \Html\WebPage();
 $g = new \Entity\Collection\GenreCollection();
 $c = new \Entity\Collection\CategoryCollection();
 
+$webpage->appendCssUrl("css/style.css");
+
 $tab_genre = $g->findAll();
 $tab_category = $c->findAll();
 
