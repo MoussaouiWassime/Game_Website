@@ -1,0 +1,60 @@
+html,body{
+    display:flex;
+    flex-direction: column;
+    height:100%;
+    margin: 0;
+    background: #ffffff;
+}
+.header, .content, .footer, .a{
+    border : solid 1px black;
+    margin : 5px;
+    padding: 5px;
+}
+h1{
+    text-align: center;
+    margin : 5px;
+    padding: 5px;
+}
+
+h2{
+    border : dashed 1px black;
+    text-align: center;
+    margin : 5px;
+    padding: 15px;
+}
+
+
+.content{
+    overflow: scroll;
+    flex:2;
+
+}
+.game{
+    display: flex;
+    flex-direction: row;
+    border: solid 1px black;
+    margin: 5px;
+    padding: 10px;
+}
+.titre, .description{
+    border: dashed 1px black;
+    padding:2px;
+    margin :10px;
+}
+
+.bloc{
+    display:flex;
+    flex-direction:column;
+}
+
+@media screen and (min-width:800px){
+    .content{
+        display:flex;
+        flex-direction: row;
+    }
+
+    .genres, .categories{
+        flex:1;
+    }
+}
+
