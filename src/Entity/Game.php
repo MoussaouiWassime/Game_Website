@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Entity;
 
+use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+
 class Game
 {
     private int $id;
@@ -239,6 +242,12 @@ class Game
         $this->posterId = $posterId;
     }
 
+    /**
+     * Permet d'obtenir le jeu correspondant a l'id fourni en paramètre
+     *
+     * @param int $id id du jeu a trouvé
+     * @return Game Jeu correspondant a l'id
+     */
     public static function findById(int $id): Game
     {
         $stmt = MyPdo::getInstance()->prepare(
