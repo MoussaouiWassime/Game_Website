@@ -7,6 +7,11 @@ use Entity\Category;
 use PDO;
 
 class CategoryCollection {
+    /**
+     * Retourne l'ensemble des Catégories.
+     *
+     * @return array
+     */
     public function findAll(): array
     {
         $query = MyPdo::getInstance()->prepare(
