@@ -9,11 +9,17 @@ html,body{
     margin : 5px;
     padding: 5px;
 }
+
+.header{
+    background-color: bisque;
+}
 h1{
     text-align: center;
     margin : 5px;
     padding: 5px;
 }
+
+
 
 h2, .menu{
     border : dashed 1px black;
@@ -124,10 +130,19 @@ svg{
     padding:5px;
 }
 
+.a{
+    background-color: cadetblue;
+}
+
+.ctg, gnd{
+    display: flex;
+    flex-direction: column;
+}
+
 @media screen and (min-width:800px){
     .content{
         display:flex;
-        flex-direction: column;
+        flex-direction: row;
     }
 
     .genres, .categories{
