@@ -34,6 +34,8 @@ $title = "Jeu vidéo - $nameGame";
 
 $webPage -> setTitle($title);
 
+$webPage->appendContent("<div class='save'><a href='admin/game-save.php'>Modifier</a></div><div class='sup'><a href='admin/game-delete.php?gameId=$gameId'>Supprimer</a></div></div>");
+
 $webPage->appendContent("<div id='jeu'><div class='bloc_1_2'><div class='bloc1'>");
 
 if ($game->getPosterId() !== null) {
