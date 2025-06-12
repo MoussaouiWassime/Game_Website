@@ -122,7 +122,9 @@ h2{
 }
 a{
     margin-left:10px;
+    padding: 8px;
     text-decoration: none;
+
 }
 
 .critics-price{
