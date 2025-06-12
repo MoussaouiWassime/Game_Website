@@ -228,9 +228,9 @@ class Game
     /**
      * Getter de posterId
      *
-     * @return int
+     * @return ?int
      */
-    public function getPosterId(): int
+    public function getPosterId(): ?int
     {
         return $this->posterId;
     }
@@ -238,9 +238,9 @@ class Game
     /**
      * Setter de posterId
      *
-     * @param int $posterId
+     * @param ?int $posterId
      */
-    public function setPosterId(int $posterId): void
+    public function setPosterId(?int $posterId): void
     {
         $this->posterId = $posterId;
     }
@@ -347,7 +347,7 @@ class Game
      * @param int|null $id ID du jeu
      * @return self
      */
-    public static function create(string $name, int $releaseYear, string $shortDescription, int $price, int $windows, int $linux, int $mac, ?int $metacritic, int $developerId, int $posterId, ?int $id = null): self
+    public static function create(string $name, int $releaseYear, string $shortDescription, int $price, int $windows, int $linux, int $mac, ?int $metacritic, int $developerId, ?int $posterId = null, ?int $id = null): self
     {
         $game = new self();
         $game->setName($name);
