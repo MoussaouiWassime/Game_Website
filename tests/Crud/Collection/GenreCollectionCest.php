@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Entity\Collection\GenreCollection;
+use Entity\Genre;
+use Tests\CrudTester;
 
 class GenreCollectionCest
 {
@@ -32,8 +34,8 @@ class GenreCollectionCest
             ['id' => 48734, 'description' => 'Animation & Modeling'],
             ['id' => 48739, 'description' => 'Web Publishing'],
             ['id' => 60741, 'description' => 'Accounting'],
-            ['id' => 80934, 'description' => 'Video Production'],
-            ['id' => 80934, 'description' => 'Photo Editing'],
+            ['id' => 62140, 'description' => 'Video Production'],
+            ['id' => 69085, 'description' => 'Photo Editing'],
             ['id' => 80934, 'description' => 'Game Development'],
             ['id' => 121425, 'description' => 'Documentary'],
             ['id' => 121426, 'description' => 'Episodic'],
@@ -44,11 +46,11 @@ class GenreCollectionCest
 
         $genres = (new GenreCollection())->findAll();
         $I->assertCount(count($expectedGenres), $genres);
-        $I->assertContainsOnlyInstancesOf(GenreCollection::class, $genres);
+        $I->assertContainsOnlyInstancesOf(Genre::class, $genres);
         foreach ($genres as $index => $genre) {
-            $expectedGenres = $expectedGenres[$index];
-            $I->assertEquals($expectedGenres['id'], $genre->getId());
-            $I->assertEquals($expectedGenres['description'], $genre->getDescription());
+            $expectedGenre = $expectedGenres[$index];
+            $I->assertEquals($expectedGenre['id'], $genre->getId());
+            $I->assertEquals($expectedGenre['description'], $genre->getDescription());
         }
     }
 }
