@@ -5,7 +5,8 @@ namespace Entity;
 use Database\MyPdo;
 use Entity\Exception\EntityNotFoundException;
 
-class Developer {
+class Developer
+{
     private int $id;
     private string $name;
 
@@ -53,7 +54,7 @@ class Developer {
         return $this;
     }
 
-    public static function findById(int $id) : Developer
+    public static function findById(int $id): Developer
     {
         $stmt = MyPdo::getInstance()->prepare(
             <<<SQL

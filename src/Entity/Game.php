@@ -401,7 +401,8 @@ class Game
         $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
             INSERT INTO game (name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId)
             VALUES (:name, :releaseYear, :shortDescription, :price, :windows, :linux, :mac, :metacritic, :developerId)
-        SQL);
+        SQL
+        );
 
         $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
         $stmt->bindParam(':releaseYear', $this->releaseYear, PDO::PARAM_INT);
@@ -415,7 +416,7 @@ class Game
 
         $stmt->execute();
 
-        $this->id = (int) MyPDO::getInstance()->lastInsertId();
+        $this->id = (int)MyPDO::getInstance()->lastInsertId();
 
         return $this;
     }
