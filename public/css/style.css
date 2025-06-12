@@ -43,10 +43,10 @@ h2, .menu{
     margin: 5px;
     padding: 10px;
 }
-.titre, .description{
+.description{
     border: dashed 1px black;
-    padding:2px;
-    margin :10px;
+    padding:5px;
+    margin :5px;
 }
 
 .bloc{
@@ -114,6 +114,14 @@ svg{
 .menu{
     display: flex;
     justify-content: space-around;
+}
+
+.titre-annee{
+    display: flex;
+    gap:5px;
+    border: dashed 1px black;
+    margin:5px;
+    padding:5px;
 }
 
 @media screen and (min-width:800px){
