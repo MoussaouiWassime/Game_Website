@@ -4,6 +4,8 @@
 - LOR Anthony (lor0041)
 - MOUSSAOUI Wassime (mous0111)
 
+## Configuration du projet
+
 ## Style de codage
 
 ### Installation par Composer de PHP CS Fixer
@@ -54,3 +56,7 @@ password =
 ```
 APP_DIR="$PWD" php -d display_errors -S localhost:8000 -t public/  
 ```
+
+## Fonctionnalité de l'application
+
+### 
