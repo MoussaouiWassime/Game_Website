@@ -54,7 +54,7 @@ class GenreCollectionCest
         }
     }
 
-    public function findByGameId(CrudTester $I) : void
+    public function findByGameId(CrudTester $I): void
     {
         $expectedGenres = [
             ['id' => 47, 'description' => 'RPG'],

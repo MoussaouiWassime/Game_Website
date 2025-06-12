@@ -6,7 +6,8 @@ use Entity\Exception\EntityNotFoundException;
 use Entity\Poster;
 use Tests\CrudTester;
 
-class PosterCest {
+class PosterCest
+{
 
     public function findByIdThrowsExceptionIfCoverDoesNotExist(CrudTester $I)
     {
