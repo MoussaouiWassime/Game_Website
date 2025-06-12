@@ -398,4 +398,18 @@ class Game
 
         return $this;
     }
+
+    /**
+     * Permet de sauvegarder le jeu uqi appelle la méthode dans la base de donnée, soit en le mettant a jour, soit en l'insérant
+     *
+     * @return $this
+     */
+    public function save(): self
+    {
+        if ($this->id === null) {
+            return $this->insert();
+        } else {
+            return $this->update();
+        }
+    }
 }
