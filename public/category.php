@@ -11,15 +11,44 @@ if (!isset($_GET["id"]) || !ctype_digit($_GET["id"])) {
     exit();
 }
 
+if ($_GET['tri'] != 'name' && $_GET['tri'] != 'releaseYear') {
+    header('Location: /index.php', true, 302);
+    exit();
+}
+
+
 try {
     $ctgId = (int)$_GET["id"];
+    $tri = $_GET['tri'];
     $webPage = new AppWebPage();
 
     $category = \Entity\Category::findById($ctgId);
     $res = $webPage->escapeString($category->getDescription());
     $webPage->setTitle('Jeux vidéo '.$res);
 
-    $games = GameCollection::findByCategoryId($ctgId);
+    $webPage->appendContent(
+        <<<HTML
+        <form action= category.php method="GET">
+        <p>Choix de tri :</p>
+        <div>
+            <input type="hidden" name="id" value="$ctgId">
+            <input type="radio" id="tri1" name="tri" value="name" />
+            <label for="tri1">Nom</label>
+        
+            <input type="radio" id="tri2" name="tri" value="releaseYear" />
+            <label for="tri2">Année</label>
+
+          </div>
+          <div>
+            <button type="submit">Envoyer</button>
+          </div>
+    </form>
+    HTML
+    );
+
+
+
+    $games = GameCollection::findByCategoryId($ctgId, $tri);
 
     $webPage->appendContent("<div class='accueil'><a href='/'>Accueil</a></div>");
 

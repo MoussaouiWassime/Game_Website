@@ -7,6 +7,7 @@ namespace Entity\Collection;
 use Database\MyPdo;
 use Entity\Game;
 use PDO;
+use PhpParser\Node\Expr\Array_;
 
 class GameCollection
 {
@@ -17,20 +18,19 @@ class GameCollection
      * @param int $categoryId id de la Catégorie
      * @return Game[]
      */
-    public static function findByCategoryId(int $categoryId)
+    public static function findByCategoryId(int $categoryId, string $tri = 'name'): array
     {
-        $stmt = MyPDO::getInstance()->prepare(
-            <<<'SQL'
-                SELECT id, name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId
-                FROM game ga, game_category gc
-                WHERE ga.id = gc.gameId
-                AND gc.categoryId = :categoryId
-                ORDER BY name, releaseYear
-            SQL
-        );
+        $stmt = MyPDO::getInstance()->prepare(<<<SQL
+                    SELECT id, name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId
+                    FROM game ga
+                    JOIN game_category gc ON ga.id = gc.gameId
+                    WHERE gc.categoryId = :categoryId
+                    ORDER BY $tri
+                SQL);
         $stmt->bindValue(':categoryId', $categoryId, PDO::PARAM_INT);
-        $stmt -> execute();
-        return $stmt -> fetchAll(PDO::FETCH_CLASS, Game::class);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Game::class);
     }
 
     /**
@@ -40,19 +40,19 @@ class GameCollection
      * @param int $genreId id de la Catégorie
      * @return Game[]
      */
-    public static function findByGenreId(int $genreId)
+    public static function findByGenreId(int $genreId, string $tri = 'name'): array
     {
-        $stmt = MyPDO::getInstance()->prepare(
-            <<<'SQL'
-                SELECT id, name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId
-                FROM game ga, game_genre gg
-                WHERE ga.id = gg.gameId
-                AND gg.genreId = :genreId
-                ORDER BY name, releaseYear
-            SQL
-        );
+        $stmt = MyPDO::getInstance()->prepare(<<<SQL
+                    SELECT id, name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId
+                    FROM game ga
+                    JOIN game_genre gg ON ga.id = gg.gameId
+                    WHERE gg.genreId = :genreId
+                    ORDER BY $tri
+                SQL);
         $stmt->bindValue(':genreId', $genreId, PDO::PARAM_INT);
-        $stmt -> execute();
-        return $stmt -> fetchAll(PDO::FETCH_CLASS, Game::class);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Game::class);
     }
+
 }

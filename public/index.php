@@ -17,13 +17,13 @@ $webpage->appendContent("<div class='content'><div class='genres'><h2>Genres</h2
 
 for ($i = 0; $i < count($tab_genre);$i++) {
     $res = $webpage->escapeString("{$tab_genre[$i]->getDescription()}");
-    $webpage->appendContent("<div class='a'><a href='genre.php?id=".$tab_genre[$i]->getId()."'>$res</a></div>");
+    $webpage->appendContent("<div class='a'><a href='genre.php?id=".$tab_genre[$i]->getId()."&tri=name'>$res</a></div>");
 }
 
 $webpage->appendContent("</div><div class='categories'><h2>Catégories</h2>");
 for ($i = 0; $i < count($tab_category);$i++) {
     $res = $webpage->escapeString("{$tab_category[$i]->getDescription()}");
-    $webpage->appendContent("<div class='a'><a href='category.php?id=".$tab_category[$i]->getId()."'>$res</a></div>");
+    $webpage->appendContent("<div class='a'><a href='category.php?id=".$tab_category[$i]->getId()."&tri=name'>$res</a></div>");
 }
 $webpage->appendContent("</div></div>");
 
