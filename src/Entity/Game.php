@@ -364,4 +364,38 @@ class Game
         $game->setId($id);
         return $game;
     }
+
+    /**
+     * Permet d'insérer le jeu qui appelle la méthode dans la base de donnée
+     *
+     * @return $this
+     */
+    public function insert(): self
+    {
+        if ($this->id !== null) {
+            throw new \LogicException("Impossible d'insérer un jeu qui a déjà un ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
+            INSERT INTO game (name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId)
+            VALUES (:name, :releaseYear, :shortDescription, :price, :windows, :linux, :mac, :metacritic, :developerId, :posterId)
+        SQL);
+
+        $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
+        $stmt->bindParam(':releaseYear', $this->releaseYear, PDO::PARAM_INT);
+        $stmt->bindParam(':shortDescription', $this->shortDescription, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $this->price, PDO::PARAM_INT);
+        $stmt->bindParam(':windows', $this->windows, PDO::PARAM_INT);
+        $stmt->bindParam(':linux', $this->linux, PDO::PARAM_INT);
+        $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
+        $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
+        $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
+        $stmt->bindParam(':posterId', $this->posterId, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        $this->id = (int) MyPDO::getInstance()->lastInsertId();
+
+        return $this;
+    }
 }
