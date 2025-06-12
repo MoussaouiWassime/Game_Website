@@ -325,7 +325,6 @@ class Game
         $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
         $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
         $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
-        $stmt->bindParam(':posterId', $this->posterId, PDO::PARAM_INT);
 
         $stmt->execute();
 
