@@ -86,4 +86,34 @@ class GameForm
         </form>
         HTML;
     }
+
+    /**
+     * @throws ParameterException
+     */
+    public function setEntityFromQueryString(): void
+    {
+        if (empty($_POST['id']) || !ctype_digit($_POST['id'])) {
+            $id = null;
+        } else {
+            $id = (int)$_POST['id'];
+        }
+
+        if (empty($_POST['name'])) {
+            throw new ParameterException("Le jeu n'a pas de nom !");
+        }
+
+        $name = $this->stripTagsAndTrim($_POST['name']);
+        $releaseYear = (int)$_POST['releaseYear'];
+        $shortDescription = $this->stripTagsAndTrim($_POST['shortDescription']);
+        $price = (int)$_POST['price'];
+        $windows = (int)$_POST['windows'];
+        $linux = (int)$_POST['linux'];
+        $mac = (int)$_POST['mac'];
+        $metacritic = isset($_POST['metacritic']) ? (int)$_POST['metacritic'] : null;
+        $developerId = (int)$_POST['developerId'];
+        $posterId = (int)$_POST['posterId'];
+
+        $game = Game::create($name, $releaseYear, $shortDescription, $price, $windows, $linux, $mac, $metacritic, $developerId, $posterId, $id);
+        $this->game = $game;
+    }
 }
