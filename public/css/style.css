@@ -3,7 +3,14 @@ html,body{
     flex-direction: column;
     height:100%;
     margin: 0;
+    background-color: #ba6e4f;
 }
+
+body{
+    margin-left: 10px;
+    margin-right: 10px ;
+}
+
 .header, .content, .footer, .a{
     border : solid 1px black;
     margin : 5px;
@@ -19,6 +26,9 @@ h1{
     padding: 5px;
 }
 
+#jeu{
+    flex:1;
+}
 
 
 h2, .menu{
@@ -28,10 +38,18 @@ h2, .menu{
     padding: 15px;
 }
 
+h2{
+    margin-top: 10px;
+    background-color: #3b3a50;
+    color: white;
+    border-radius: 30px;
+;
+}
 
 .content{
     overflow: scroll;
     flex:2;
+    background-color: bisque;
 
 
 }
@@ -39,20 +57,23 @@ h2, .menu{
     display: flex;
     flex-direction: row;
     border: solid 1px black;
-    margin: 5px;
+    margin-top: 20px;
     padding: 10px;
+    background-color: #3b3a50;
+
 }
 .game:nth-child(even){
     display: flex;
     flex-direction: row-reverse;
     border: solid 1px black;
-    margin: 5px;
+    margin-top: 20px;
     padding: 10px;
+    background-color: #3b3a50;
 }
 .description{
-    border: dashed 1px black;
     padding:5px;
     margin :5px;
+    color:#ca9843;
 }
 
 .bloc{
@@ -61,9 +82,20 @@ h2, .menu{
 }
 
 
+
+
 .bloc_1_2{
     display :flex;
     flex-direction: column;
+    flex:3;
+}
+
+.bloc2{
+    display: flex;
+    flex-direction: column;
+}
+.genre-categorie{
+    flex:1;
 }
 
 .bloc1{
@@ -89,7 +121,8 @@ h2, .menu{
     padding:5px;
 }
 a{
-    margin-left:5px;
+    margin-left:10px;
+    text-decoration: none;
 }
 
 .critics-price{
@@ -115,23 +148,49 @@ svg{
 }
 .Description{
     flex:1;
+    background-color: #3b3a50;
+    color:#9f694b;
+}
+
+.dev{
+    background-color: #3b3a50;
+    color:#9f694b;
 }
 
 .menu{
     display: flex;
     justify-content: space-around;
+    align-items: center;
+    background-color: #9f694b;
+}
+
+form{
+    padding:5px;
+    border: solid 1px black;
+    border-radius: 30px;
+    background-color: bisque;
 }
 
 .titre-annee{
     display: flex;
     gap:5px;
-    border: dashed 1px black;
+    border-radius: 30px;
     margin:5px;
     padding:5px;
+    background-color: bisque;
+}
+
+.accueil, .ajouter{
+    padding:15px;
+    border-radius: 30px;
+    border: solid 1px black;
+    background-color: bisque;
 }
 
 .a{
-    background-color: cadetblue;
+    background-color: #7bc8ca;
+    border-radius: 30px;
+    margin-top: 10px;
 }
 
 .ctg, gnd{
@@ -139,11 +198,17 @@ svg{
     flex-direction: column;
 }
 
+.footer{
+    background-color: bisque;
+}
+
+
 @media screen and (min-width:800px){
     .content{
         display:flex;
         flex-direction: row;
     }
+
 
     .genres, .categories{
         flex:1;
