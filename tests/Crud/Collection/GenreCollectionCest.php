@@ -53,4 +53,20 @@ class GenreCollectionCest
             $I->assertEquals($expectedGenre['description'], $genre->getDescription());
         }
     }
+
+    public function findByGameId(CrudTester $I) : void
+    {
+        $expectedGenres = [
+            ['id' => 47, 'description' => 'RPG'],
+            ['id' => 48739, 'description' => 'Web Publishing'],
+        ];
+        $genres = GenreCollection::findByGameId(2342230);
+        $I->assertCount(count($expectedGenres), $genres);
+        $I->assertContainsOnlyInstancesOf(Genre::class, $genres);
+        foreach ($genres as $index => $genre) {
+            $expectedGenre = $expectedGenres[$index];
+            $I->assertEquals($expectedGenre['id'], $genre->getId());
+            $I->assertEquals($expectedGenre['description'], $genre->getDescription());
+        }
+    }
 }
