@@ -45,10 +45,6 @@ try {
         throw new ParameterException("L'ID du développeur est invalide");
     }
 
-    if (!isset($_POST["posterId"]) || !is_numeric($_POST["posterId"])) {
-        throw new ParameterException("L'ID de la poster est invalide");
-    }
-
     // Nettoyage et assignation des paramètres
     $name = preg_replace('/<.*>/is', '', $_POST["name"]);
     $releaseYear = (int)$_POST["releaseYear"];
@@ -59,11 +55,10 @@ try {
     $mac = (int)$_POST["mac"];
     $metacritic = isset($_POST["metacritic"]) ? (int)$_POST["metacritic"] : null;
     $developerId = (int)$_POST["developerId"];
-    $posterId = (int)$_POST["posterId"];
     $id = isset($_POST["id"]) ? (int)$_POST["id"] : null;
 
     // Création de l'objet Game
-    $game = Game::create($name, $releaseYear, $shortDescription, $price, $windows, $linux, $mac, $metacritic, $developerId, $posterId, $id);
+    $game = Game::create($name, $releaseYear, $shortDescription, $price, $windows, $linux, $mac, $metacritic, $developerId, $id);
     $game->save();
 
     // Redirection après sauvegarde
