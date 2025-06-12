@@ -8,10 +8,11 @@ use Database\MyPdo;
 use Entity\Collection\CategoryCollection;
 use Entity\Collection\GenreCollection;
 use Entity\Exception\EntityNotFoundException;
+use PDO;
 
 class Game
 {
-    private int $id;
+    private ?int $id;
     private string $name;
     private int $releaseYear;
     private string $shortDescription;
@@ -36,9 +37,9 @@ class Game
     /**
      * Setter de l'attribut id
      *
-     * @param int $id
+     * @param ?int $id
      */
-    public function setId(int $id): void
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }
@@ -227,9 +228,9 @@ class Game
     /**
      * Getter de posterId
      *
-     * @return int
+     * @return ?int
      */
-    public function getPosterId(): int
+    public function getPosterId(): ?int
     {
         return $this->posterId;
     }
@@ -237,9 +238,9 @@ class Game
     /**
      * Setter de posterId
      *
-     * @param int $posterId
+     * @param ?int $posterId
      */
-    public function setPosterId(int $posterId): void
+    public function setPosterId(?int $posterId): void
     {
         $this->posterId = $posterId;
     }
@@ -292,5 +293,144 @@ class Game
     public function getCategories(): array
     {
         return CategoryCollection::findByGameId($this->id);
+    }
+
+    /**
+     * Permet de supprimé le jeu qui appelle la méthode dans la base de donnée
+     *
+     * @return $this
+     */
+    public function delete(): self
+    {
+        if ($this->id === null) {
+            throw new \LogicException("Impossible de supprimer un jeu sans ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+            DELETE FROM game
+            WHERE id = :id
+        SQL
+        );
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $this->setId(null);
+
+        return $this;
+    }
+
+    /**
+     * Permet de mettre a jour un jeu dans la base de donnée
+     *
+     * @return $this
+     */
+    public function update(): self
+    {
+        if ($this->id === null) {
+            throw new \LogicException("Impossible de sauvegarder un jeu sans ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
+            UPDATE game
+            SET name = :name, releaseYear = :releaseYear, shortDescription = :shortDescription,
+                price = :price, windows = :windows, linux = :linux, mac = :mac,
+                metacritic = :metacritic, developerId = :developerId
+            WHERE id = :id
+        SQL
+        );
+
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT);
+        $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
+        $stmt->bindParam(':releaseYear', $this->releaseYear, PDO::PARAM_INT);
+        $stmt->bindParam(':shortDescription', $this->shortDescription, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $this->price, PDO::PARAM_INT);
+        $stmt->bindParam(':windows', $this->windows, PDO::PARAM_INT);
+        $stmt->bindParam(':linux', $this->linux, PDO::PARAM_INT);
+        $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
+        $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
+        $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $this;
+    }
+
+    /**
+     * Permet de crée un jeu
+     *
+     * @param string $name Nom du jeu
+     * @param int $releaseYear Date de sortie du jeu
+     * @param string $shortDescription Description du jeu
+     * @param int $price Prix du jeux en centime
+     * @param int $windows Compatibilité Windows
+     * @param int $linux Compatibilité Linux
+     * @param int $mac Compatibilité Mac
+     * @param int|null $metacritic Note du jeu
+     * @param int $developerId ID du developpeur
+     * @param int|null $id ID du jeu
+     * @return self
+     */
+    public static function create(string $name, int $releaseYear, string $shortDescription, int $price, int $windows, int $linux, int $mac, ?int $metacritic, int $developerId, ?int $posterId = null, ?int $id = null): self
+    {
+        $game = new self();
+        $game->setName($name);
+        $game->setReleaseYear($releaseYear);
+        $game->setShortDescription($shortDescription);
+        $game->setPrice($price);
+        $game->setWindows($windows);
+        $game->setLinux($linux);
+        $game->setMac($mac);
+        $game->setMetacritic($metacritic);
+        $game->setDeveloperId($developerId);
+        $game->setId($id);
+        return $game;
+    }
+
+    /**
+     * Permet d'insérer le jeu qui appelle la méthode dans la base de donnée
+     *
+     * @return $this
+     */
+    public function insert(): self
+    {
+        if ($this->id !== null) {
+            throw new \LogicException("Impossible d'insérer un jeu qui a déjà un ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
+            INSERT INTO game (name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId)
+            VALUES (:name, :releaseYear, :shortDescription, :price, :windows, :linux, :mac, :metacritic, :developerId)
+        SQL);
+
+        $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
+        $stmt->bindParam(':releaseYear', $this->releaseYear, PDO::PARAM_INT);
+        $stmt->bindParam(':shortDescription', $this->shortDescription, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $this->price, PDO::PARAM_INT);
+        $stmt->bindParam(':windows', $this->windows, PDO::PARAM_INT);
+        $stmt->bindParam(':linux', $this->linux, PDO::PARAM_INT);
+        $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
+        $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
+        $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        $this->id = (int) MyPDO::getInstance()->lastInsertId();
+
+        return $this;
+    }
+
+    /**
+     * Permet de sauvegarder le jeu uqi appelle la méthode dans la base de donnée, soit en le mettant a jour, soit en l'insérant
+     *
+     * @return $this
+     */
+    public function save(): self
+    {
+        if ($this->id === null) {
+            return $this->insert();
+        } else {
+            return $this->update();
+        }
     }
 }
