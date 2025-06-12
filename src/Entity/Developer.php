@@ -2,6 +2,9 @@
 
 namespace Entity;
 
+use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+
 class Developer {
     private int $id;
     private string $name;
@@ -48,6 +51,27 @@ class Developer {
     {
         $this->name = $name;
         return $this;
+    }
+
+    public static function findById(int $id) : Developer
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<SQL
+            SELECT id, name
+            FROM developer
+            WHERE id = :id;
+        SQL
+        );
+
+        $stmt->execute(['id' => $id]);
+
+        $dev = $stmt->fetchObject(Developer::class);
+
+        if ($dev === false) {
+            throw new EntityNotFoundException("L'id n'existe pas");
+        } else {
+            return $dev;
+        }
     }
 
 
