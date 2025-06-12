@@ -296,7 +296,7 @@ class Game
     }
 
     /**
-     * Permet de mettre a jour un artiste dans la base de donnée
+     * Permet de mettre a jour un jeu dans la base de donnée
      *
      * @return $this
      */
@@ -332,5 +332,36 @@ class Game
         return $this;
     }
 
-
+    /**
+     * Permet de crée un jeu
+     *
+     * @param string $name Nom du jeu
+     * @param int $releaseYear Date de sortie du jeu
+     * @param string $shortDescription Description du jeu
+     * @param int $price Prix du jeux en centime
+     * @param int $windows Compatibilité Windows
+     * @param int $linux Compatibilité Linux
+     * @param int $mac Compatibilité Mac
+     * @param int|null $metacritic Note du jeu
+     * @param int $developerId ID du developpeur
+     * @param int $posterId ID du Poster
+     * @param int|null $id ID du jeu
+     * @return self
+     */
+    public static function create(string $name, int $releaseYear, string $shortDescription, int $price, int $windows, int $linux, int $mac, ?int $metacritic, int $developerId, int $posterId, ?int $id = null): self
+    {
+        $game = new self();
+        $game->setName($name);
+        $game->setReleaseYear($releaseYear);
+        $game->setShortDescription($shortDescription);
+        $game->setPrice($price);
+        $game->setWindows($windows);
+        $game->setLinux($linux);
+        $game->setMac($mac);
+        $game->setMetacritic($metacritic);
+        $game->setDeveloperId($developerId);
+        $game->setPosterId($posterId);
+        $game->setId($id);
+        return $game;
+    }
 }
