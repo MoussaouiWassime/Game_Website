@@ -310,7 +310,7 @@ class Game
             UPDATE game
             SET name = :name, releaseYear = :releaseYear, shortDescription = :shortDescription,
                 price = :price, windows = :windows, linux = :linux, mac = :mac,
-                metacritic = :metacritic, developerId = :developerId, posterId = :posterId
+                metacritic = :metacritic, developerId = :developerId
             WHERE id = :id
         SQL
         );
@@ -343,7 +343,6 @@ class Game
      * @param int $mac Compatibilité Mac
      * @param int|null $metacritic Note du jeu
      * @param int $developerId ID du developpeur
-     * @param int $posterId ID du Poster
      * @param int|null $id ID du jeu
      * @return self
      */
@@ -359,7 +358,6 @@ class Game
         $game->setMac($mac);
         $game->setMetacritic($metacritic);
         $game->setDeveloperId($developerId);
-        $game->setPosterId($posterId);
         $game->setId($id);
         return $game;
     }
@@ -376,8 +374,8 @@ class Game
         }
 
         $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
-            INSERT INTO game (name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId, posterId)
-            VALUES (:name, :releaseYear, :shortDescription, :price, :windows, :linux, :mac, :metacritic, :developerId, :posterId)
+            INSERT INTO game (name, releaseYear, shortDescription, price, windows, linux, mac, metacritic, developerId)
+            VALUES (:name, :releaseYear, :shortDescription, :price, :windows, :linux, :mac, :metacritic, :developerId)
         SQL);
 
         $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
@@ -389,7 +387,6 @@ class Game
         $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
         $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
         $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
-        $stmt->bindParam(':posterId', $this->posterId, PDO::PARAM_INT);
 
         $stmt->execute();
 
