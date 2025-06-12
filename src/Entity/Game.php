@@ -296,6 +296,31 @@ class Game
     }
 
     /**
+     * Permet de supprimé le jeu qui appelle la méthode dans la base de donnée
+     *
+     * @return $this
+     */
+    public function delete(): self
+    {
+        if ($this->id === null) {
+            throw new \LogicException("Impossible de supprimer un jeu sans ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+            DELETE FROM game
+            WHERE id = :id
+        SQL
+        );
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $this->setId(null);
+
+        return $this;
+    }
+
+    /**
      * Permet de mettre a jour un jeu dans la base de donnée
      *
      * @return $this
