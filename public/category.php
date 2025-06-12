@@ -26,6 +26,8 @@ try {
     $res = $webPage->escapeString($category->getDescription());
     $webPage->setTitle('Jeux vidéo '.$res);
 
+    $webPage->appendContent("<div class='ctg'><div class='menu'>");
+
     $webPage->appendContent(
         <<<HTML
         <form action= category.php method="GET">
@@ -60,7 +62,7 @@ try {
         $res = $webPage->escapeString($g->getName());
         $webPage->appendContent("<div class='game'><img alt = 'Poster du jeu' src='poster.php?posterId={$g->getPosterId()}'><div class='bloc'><div class='titre-annee'><div class='titre'><a href='game.php?id=".$g->getId()."'>$res</a></div><div class='annee'>(".$g->getReleaseYear().")</div></div><div class='description'>{$g->getShortDescription()}</div></div></div>");
     }
-    $webPage->appendContent('</div>');
+    $webPage->appendContent('</div></div>');
 
     echo $webPage->toHtml();
 } catch (EntityNotFoundException $e) {
