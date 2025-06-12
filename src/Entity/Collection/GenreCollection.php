@@ -18,7 +18,7 @@ class GenreCollection {
             <<<'SQL'
                 SELECT id, description
                 FROM genre
-                ORDER BY description
+                ORDER BY id
             SQL
         );
         $query->execute();

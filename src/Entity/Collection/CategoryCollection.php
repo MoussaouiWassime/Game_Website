@@ -18,7 +18,7 @@ class CategoryCollection {
             <<<'SQL'
                 SELECT id, description
                 FROM category
-                ORDER BY description
+                ORDER BY id
             SQL
         );
 
@@ -50,5 +50,4 @@ class CategoryCollection {
         $stmt -> execute();
         return $stmt -> fetchAll(PDO::FETCH_CLASS, Category::class);
     }
-
 }
