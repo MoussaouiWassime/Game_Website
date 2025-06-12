@@ -8,10 +8,11 @@ use Database\MyPdo;
 use Entity\Collection\CategoryCollection;
 use Entity\Collection\GenreCollection;
 use Entity\Exception\EntityNotFoundException;
+use PDO;
 
 class Game
 {
-    private int $id;
+    private ?int $id;
     private string $name;
     private int $releaseYear;
     private string $shortDescription;
@@ -36,9 +37,9 @@ class Game
     /**
      * Setter de l'attribut id
      *
-     * @param int $id
+     * @param ?int $id
      */
-    public function setId(int $id): void
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }
@@ -293,4 +294,43 @@ class Game
     {
         return CategoryCollection::findByGameId($this->id);
     }
+
+    /**
+     * Permet de mettre a jour un artiste dans la base de donnée
+     *
+     * @return $this
+     */
+    public function update(): self
+    {
+        if ($this->id === null) {
+            throw new \LogicException("Impossible de sauvegarder un jeu sans ID.");
+        }
+
+        $stmt = MyPDO::getInstance()->prepare(<<<'SQL'
+            UPDATE game
+            SET name = :name, releaseYear = :releaseYear, shortDescription = :shortDescription,
+                price = :price, windows = :windows, linux = :linux, mac = :mac,
+                metacritic = :metacritic, developerId = :developerId, posterId = :posterId
+            WHERE id = :id
+        SQL
+        );
+
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT);
+        $stmt->bindParam(':name', $this->name, PDO::PARAM_STR);
+        $stmt->bindParam(':releaseYear', $this->releaseYear, PDO::PARAM_INT);
+        $stmt->bindParam(':shortDescription', $this->shortDescription, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $this->price, PDO::PARAM_INT);
+        $stmt->bindParam(':windows', $this->windows, PDO::PARAM_INT);
+        $stmt->bindParam(':linux', $this->linux, PDO::PARAM_INT);
+        $stmt->bindParam(':mac', $this->mac, PDO::PARAM_INT);
+        $stmt->bindParam(':metacritic', $this->metacritic, PDO::PARAM_INT);
+        $stmt->bindParam(':developerId', $this->developerId, PDO::PARAM_INT);
+        $stmt->bindParam(':posterId', $this->posterId, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $this;
+    }
+
+
 }
