@@ -3,7 +3,6 @@ html,body{
     flex-direction: column;
     height:100%;
     margin: 0;
-    background: #ffffff;
 }
 .header, .content, .footer, .a{
     border : solid 1px black;
@@ -30,9 +29,16 @@ h2, .menu{
 
 
 }
-.game{
+.game:nth-child(odd){
     display: flex;
     flex-direction: row;
+    border: solid 1px black;
+    margin: 5px;
+    padding: 10px;
+}
+.game:nth-child(even){
+    display: flex;
+    flex-direction: row-reverse;
     border: solid 1px black;
     margin: 5px;
     padding: 10px;
@@ -57,5 +63,60 @@ h2, .menu{
     .genres, .categories{
         flex:1;
     }
+}
+
+.bloc_1_2{
+    display :flex;
+}
+
+.bloc1{
+    display: flex;
+    flex:1;
+    flex-direction: column;
+}
+
+.bloc2{
+    flex:1;
+}
+
+.genres-jeu{
+    display:flex;
+    flex-wrap: wrap;
+    margin:5px;
+    padding:5px;
+}
+.categories-jeu{
+    display:flex;
+    flex-wrap: wrap;
+    margin:5px;
+    padding:5px;
+}
+a{
+    margin-left:5px;
+}
+
+.critics-price{
+    display:flex;
+    justify-content:space-between;
+}
+
+.critics, .price, .Description, .os, .year, .dev{
+    margin:5px;
+    padding:5px;
+    border: solid 1px black;
+}
+
+.os-year{
+    display: flex;
+    flex:1;
+    justify-content: space-between;
+}
+
+svg{
+    width:20px;
+    margin : 5px;
+}
+.Description{
+    flex:1;
 }
 
