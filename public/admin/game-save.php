@@ -62,8 +62,7 @@ try {
     $game->save();
 
     // Redirection après sauvegarde
-    $form = new GameForm($game);
-    header('Location: /', true, 302);
+    header("Location: /game.php?id=$id", true, 302);
     exit();
 
 } catch (ParameterException $e) {
