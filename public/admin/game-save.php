@@ -37,10 +37,6 @@ try {
         throw new ParameterException("Le champ Mac est invalide");
     }
 
-    if (isset($_POST["metacritic"]) && !is_numeric($_POST["metacritic"])) {
-        throw new ParameterException("Le score Metacritic est invalide");
-    }
-
     if (!isset($_POST["developerId"]) || !is_numeric($_POST["developerId"])) {
         throw new ParameterException("L'ID du développeur est invalide");
     }
