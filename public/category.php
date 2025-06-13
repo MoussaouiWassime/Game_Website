@@ -60,13 +60,21 @@ try {
 
     foreach ($games as $g) {
         $res = $webPage->escapeString($g->getName());
-        $webPage->appendContent("<div class='game'><img alt = 'Poster du jeu' src='poster.php?posterId={$g->getPosterId()}'><div class='bloc'><div class='titre-annee'><div class='titre'><a href='game.php?id=".$g->getId()."'>$res</a></div><div class='annee'>(".$g->getReleaseYear().")</div></div><div class='description'>{$g->getShortDescription()}</div></div></div>");
+        if ($g->getPosterId() !== null) {
+            $webPage->appendContent("<div class='game'><img src='poster.php?posterId={$g->getPosterId()}' alt='poster du jeu'>");
+        } else {
+            $webPage->appendContent("<div class='game'><img src='img/game.jpg' alt='poster du jeu'>");
+        }
+        $webPage->appendContent(<<<HTML
+            <img alt = 'Poster du jeu' src='poster.php?posterId={$g->getPosterId()}'>
+            <div class='bloc'><div class='titre-annee'>
+            <div class='titre'><a href='game.php?id={$g->getId()}'>$res</a></div>
+            <div class='annee'>("{$g->getReleaseYear()}")</div></div>
+            <div class='description'>{$g->getShortDescription()}</div></div></div>"
+        HTML);
     }
-    $webPage->appendContent('</div></div>');
-
     echo $webPage->toHtml();
 } catch (EntityNotFoundException $e) {
     header('Location: /', true, 404);
     exit();
-
 }
