@@ -63,7 +63,7 @@ try {
 
     // Redirection après sauvegarde
     $form = new GameForm($game);
-    header('Location: /admin/game-save.php', true, 302);
+    header('Location: /', true, 302);
     exit();
 
 } catch (ParameterException $e) {

@@ -35,7 +35,6 @@ class GameForm
         $mac = $this->game?->getMac() ?? '';
         $metacritic = $this->game?->getMetacritic() ?? '';
         $developerId = $this->game?->getDeveloperId() ?? '';
-        $posterId = $this->game?->getPosterId() ?? '';
 
         return <<<HTML
         <form action="{$action}" method='post'>
@@ -77,10 +76,6 @@ class GameForm
                     <label for='developerId'>ID du développeur</label>
                     <input type='number' id='developerId' name='developerId' value='{$developerId}' required/>
                 </li>
-                <li>
-                    <label for='posterId'>ID de la poster</label>
-                    <input type='number' id='posterId' name='posterId' value='{$posterId}' required/>
-                </li>
             </ul>
             <input type='submit' value='Enregistrer' />
         </form>
@@ -111,9 +106,8 @@ class GameForm
         $mac = (int)$_POST['mac'];
         $metacritic = isset($_POST['metacritic']) ? (int)$_POST['metacritic'] : null;
         $developerId = (int)$_POST['developerId'];
-        $posterId = (int)$_POST['posterId'];
 
-        $game = Game::create($name, $releaseYear, $shortDescription, $price, $windows, $linux, $mac, $metacritic, $developerId, $posterId, $id);
+        $game = Game::create($name, $releaseYear, $shortDescription, $price, $windows, $linux, $mac, $metacritic, $developerId, $id);
         $this->game = $game;
     }
 }
