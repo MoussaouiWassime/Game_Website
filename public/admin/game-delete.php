@@ -12,7 +12,7 @@ try {
     } else {
         $game = Game::findById((int)$_GET["gameId"]);
         $game->delete();
-        header('Location: /admin/game-save.php', true, 302);
+        header('Location: /', true, 302);
         exit();
     }
 } catch (ParameterException $e) {
