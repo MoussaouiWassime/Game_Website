@@ -422,7 +422,7 @@ class Game
     }
 
     /**
-     * Permet de sauvegarder le jeu uqi appelle la méthode dans la base de donnée, soit en le mettant a jour, soit en l'insérant
+     * Permet de sauvegarder le jeu qui appelle la méthode dans la base de donnée, soit en le mettant a jour, soit en l'insérant
      *
      * @return $this
      */
